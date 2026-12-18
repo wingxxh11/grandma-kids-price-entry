@@ -20,6 +20,7 @@ def main() -> None:
     # Sealed gate: UTF-8 text of 1 to 120 characters, not only
     # white space; micro band keeps the line at 90-120 bytes.
     assert 90 <= len(LINE.encode("utf-8")) <= 120
+    assert len(LINE.split()) == 21
     assert LINE.strip() == LINE and "\n" not in LINE
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
